@@ -48,7 +48,8 @@ runtime_image = (
     # DeepFilterLib 0.5.6 provides binary wheels through CPython 3.11. Using
     # 3.11 avoids compiling its Rust extension during image creation.
     modal.Image.debian_slim(python_version="3.11")
-    .apt_install("ffmpeg")
+    # DeepFilterNet's startup logger shells out to git for build metadata.
+    .apt_install("ffmpeg", "git")
     .pip_install(
         "torch==2.11.0",
         "torchaudio==2.11.0",
